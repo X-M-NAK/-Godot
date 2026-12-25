@@ -1,0 +1,86 @@
+class_name HelmetData
+extends RefCounted
+
+const ITEMS := [
+	{
+		"id": "hlm_01",
+		"name": "천 두건",
+		"slot": "helmet",
+		"category": "helmet",
+		"def": 2,
+		"mdef": 3,
+		"bonus_stats": { },
+		"special": [],
+		"price": 40,
+	},
+	{
+		"id": "hlm_02",
+		"name": "가죽 모자",
+		"slot": "helmet",
+		"category": "helmet",
+		"def": 5,
+		"mdef": 4,
+		"bonus_stats": { },
+		"special": [],
+		"price": 110,
+	},
+	{
+		"id": "hlm_03",
+		"name": "철제 투구",
+		"slot": "helmet",
+		"category": "helmet",
+		"def": 10,
+		"mdef": 5,
+		"bonus_stats": { },
+		"special": [],
+		"price": 280,
+	},
+	{
+		"id": "hlm_04",
+		"name": "서클릿",
+		"slot": "helmet",
+		"category": "helmet",
+		"def": 8,
+		"mdef": 16,
+		"bonus_stats": { },
+		"special": [],
+		"price": 680,
+	},
+	{
+		"id": "hlm_05",
+		"name": "바시넷",
+		"slot": "helmet",
+		"category": "helmet",
+		"def": 18,
+		"mdef": 9,
+		"bonus_stats": { },
+		"special": [],
+		"price": 1250,
+	},
+	{
+		"id": "hlm_06",
+		"name": "샐릿",
+		"slot": "helmet",
+		"category": "helmet",
+		"def": 26,
+		"mdef": 13,
+		"bonus_stats": { },
+		"special": [],
+		"price": 2100,
+	},
+	{
+		"id": "hlm_07",
+		"name": "그레이트 헬름",
+		"slot": "helmet",
+		"category": "helmet",
+		"def": 36,
+		"mdef": 16,
+		"bonus_stats": { },
+		"special": [],
+		"price": 3300,
+	},
+]
+
+
+static func get_all() -> Array:
+	return ITEMS

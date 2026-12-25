@@ -1,0 +1,279 @@
+현재 작업영역 스크립트 목록
+확장(addons) 및 MCP 플러그인 스크립트 제외
+
+분류 기준:
+- UI 실행 스크립트: UI를 직접 구성하거나 화면에 표시하는 스크립트
+- UI 실행 호출 스크립트: 대화창/HUD/창 관리자를 호출하여 UI를 실행하는 스크립트
+- UI를 실행하지 않는 스크립트: 전투, 이동, 데이터, 아이템 등 UI를 직접 실행하지 않는 스크립트
+
+분류 요약
+- UI 실행 스크립트: 32개
+- UI 실행 호출 스크립트: 3개
+- UI를 실행하지 않는 스크립트: 71개
+
+UI 실행 스크립트
+  [공통 UI 관리자]
+    UIManager.gd // 공통 UI 화면 관리  |  크기: 9,418 bytes  |  경로: core/UIManager.gd
+  [대화창 UI]
+    field_dialog.gd // 월드 또는 구역별 게임 로직  |  크기: 4,269 bytes  |  경로: world/field/field_dialog.gd
+  [도움말창 UI]
+    field_help_window.gd // 월드 또는 구역별 게임 로직  |  크기: 204 bytes  |  경로: world/field/ui/field_help_window.gd
+  [맵창 UI]
+    field_map_window.gd // 월드 또는 구역별 게임 로직  |  크기: 166 bytes  |  경로: world/field/ui/field_map_window.gd
+  [상태창 관련]
+    field_windows.gd // 상태창을 포함한 필드 창을 생성하고 열기/닫기 관리  |  크기: 26,027 bytes  |  경로: world/field/field_windows.gd
+    field_hud.gd // 상태창 요약 정보를 HUD에 표시하고 상태창 연동을 담당  |  크기: 13,103 bytes  |  경로: world/field/field_hud.gd
+    field_status_information.gd // 상태창용 캐릭터 상태 요약 정보를 표시  |  크기: 3,601 bytes  |  경로: world/field/ui/field_status_information.gd
+    field_status_window.gd // 상태창을 직접 구성하고 캐릭터 상태 정보를 표시  |  크기: 260 bytes  |  경로: world/field/ui/field_status_window.gd
+  [스킬 관련 UI]
+    field_skill_tab_base.gd // 월드 또는 구역별 게임 로직  |  크기: 5,127 bytes  |  경로: world/field/ui/field_skill_tab_base.gd
+    field_skill_catalog.gd // 월드 또는 구역별 게임 로직  |  크기: 2,936 bytes  |  경로: world/field/ui/field_skill_catalog.gd
+    field_skill_category_tab.gd // 월드 또는 구역별 게임 로직  |  크기: 161 bytes  |  경로: world/field/ui/field_skill_category_tab.gd
+    field_skill_favorites_tab.gd // 월드 또는 구역별 게임 로직  |  크기: 136 bytes  |  경로: world/field/ui/field_skill_favorites_tab.gd
+    field_skill_all_tab.gd // 월드 또는 구역별 게임 로직  |  크기: 125 bytes  |  경로: world/field/ui/field_skill_all_tab.gd
+  [스킬창 UI]
+    field_skills_window.gd // 월드 또는 구역별 게임 로직  |  크기: 2,079 bytes  |  경로: world/field/ui/field_skills_window.gd
+  [아이템창 UI]
+    field_item_window.gd // 월드 또는 구역별 게임 로직  |  크기: 154 bytes  |  경로: world/field/ui/field_item_window.gd
+  [옵션창 UI]
+    field_options_window.gd // 월드 또는 구역별 게임 로직  |  크기: 2,248 bytes  |  경로: world/field/ui/field_options_window.gd
+  [용병 관리 UI]
+    field_mercenary_formation_tab.gd // 월드 또는 구역별 게임 로직  |  크기: 3,083 bytes  |  경로: world/field/ui/field_mercenary_formation_tab.gd
+    field_mercenary_management_tab.gd // 월드 또는 구역별 게임 로직  |  크기: 2,492 bytes  |  경로: world/field/ui/field_mercenary_management_tab.gd
+    field_mercenary_window.gd // 월드 또는 구역별 게임 로직  |  크기: 1,914 bytes  |  경로: world/field/ui/field_mercenary_window.gd
+  [장비창 UI]
+    field_equipment_window.gd // 월드 또는 구역별 게임 로직  |  크기: 149 bytes  |  경로: world/field/ui/field_equipment_window.gd
+  [채팅창 UI]
+    field_chat_window.gd // 월드 또는 구역별 게임 로직  |  크기: 2,391 bytes  |  경로: world/field/ui/field_chat_window.gd
+  [캐릭터 커스터마이저 UI]
+    character_customizer.gd // 월드 또는 구역별 게임 로직  |  크기: 6,008 bytes  |  경로: world/plaza/character_customizer.gd
+  [퀘스트창 UI]
+    field_quest_window.gd // 월드 또는 구역별 게임 로직  |  크기: 1,190 bytes  |  경로: world/field/ui/field_quest_window.gd
+  [파티창 UI]
+    field_party_window.gd // 필드 파티 편성 및 상태 관리  |  크기: 144 bytes  |  경로: world/field/ui/field_party_window.gd
+  [편성 UI]
+    field_formation_drop_zone.gd // 월드 또는 구역별 게임 로직  |  크기: 1,039 bytes  |  경로: world/field/ui/field_formation_drop_zone.gd
+  [필드 UI]
+    field_multi_ui.gd // 월드 또는 구역별 게임 로직  |  크기: 3,368 bytes  |  경로: world/field/ui/field_multi_ui.gd
+    field_window_resize_handle.gd // 월드 또는 구역별 게임 로직  |  크기: 1,524 bytes  |  경로: world/field/ui/field_window_resize_handle.gd
+  [필드 제어 UI]
+    field_control.gd // 필드 입력과 선택 표식 UI 제어  |  크기: 20,735 bytes  |  경로: world/field/field_control.gd
+  [필드/UI 연동]
+    plaza.gd // 플라자 구역 상호작용과 로비 UI 관리  |  크기: 24,181 bytes  |  경로: world/plaza.gd
+    battle_arena.gd // 전투 구역과 전투 흐름 관리  |  크기: 8,702 bytes  |  경로: world/field/battle_arena.gd
+    field.gd // 월드 또는 구역별 게임 로직  |  크기: 8,093 bytes  |  경로: world/field/field.gd
+    ui_placeholder.gd // 월드 또는 구역별 게임 로직  |  크기: 377 bytes  |  경로: world/field/ui_placeholder.gd
+
+UI 실행 호출 스크립트
+  [NPC 대화/UI 호출]
+    field_npc_services.gd // NPC 상태와 상호작용 관리  |  크기: 14,603 bytes  |  경로: world/field/field_npc_services.gd
+  [스킬 관련 UI]
+    field_skill_controller.gd // 필드 스킬 사용 제어  |  크기: 1,452 bytes  |  경로: world/field/field_skill_controller.gd
+  [필드/UI 연동]
+    field_party.gd // 필드 파티 편성 및 상태 관리  |  크기: 21,323 bytes  |  경로: world/field/field_party.gd
+
+UI를 실행하지 않는 스크립트
+  [게임 로직 또는 데이터 스크립트]
+    Job.gd // 직업 데이터와 능력 정의  |  크기: 44,146 bytes  |  경로: Setting/Job/Job.gd
+    job1.gd // 직업 데이터와 능력 정의  |  크기: 21,899 bytes  |  경로: Setting/Job/job1.gd
+    CharacterData.gd // 캐릭터 기본 데이터 정의  |  크기: 19,611 bytes  |  경로: Setting/CharacterData.gd
+    field_data.gd // 필드 데이터와 상태 저장  |  크기: 19,263 bytes  |  경로: world/field/field_data.gd
+    field_unit.gd // 필드 유닛 상태와 행동 관리  |  크기: 19,109 bytes  |  경로: world/field/field_unit.gd
+    job2.gd // 직업 데이터와 능력 정의  |  크기: 16,145 bytes  |  경로: Setting/Job/job2.gd
+    JobPlus1.gd // 직업 데이터와 능력 정의  |  크기: 15,222 bytes  |  경로: Setting/Job/JobPlus1.gd
+    job3.gd // 직업 데이터와 능력 정의  |  크기: 15,152 bytes  |  경로: Setting/Job/job3.gd
+    JobTOP2.gd // 직업 데이터와 능력 정의  |  크기: 12,190 bytes  |  경로: Setting/Job/JobTOP2.gd
+    job4.gd // 직업 데이터와 능력 정의  |  크기: 11,896 bytes  |  경로: Setting/Job/job4.gd
+    JobTOP1.gd // 직업 데이터와 능력 정의  |  크기: 10,979 bytes  |  경로: Setting/Job/JobTOP1.gd
+    JobPlus2.gd // 직업 데이터와 능력 정의  |  크기: 10,082 bytes  |  경로: Setting/Job/JobPlus2.gd
+    NameGenerator.gd // 캐릭터 이름 생성 규칙 제공  |  크기: 7,145 bytes  |  경로: Setting/NameGenerator.gd
+    WorldBuilder.gd // 월드와 씬 구성을 지원  |  크기: 6,979 bytes  |  경로: core/WorldBuilder.gd
+    JobTOP3.gd // 직업 데이터와 능력 정의  |  크기: 6,441 bytes  |  경로: Setting/Job/JobTOP3.gd
+    field_decor.gd // 필드 장식 배치 관리  |  크기: 6,375 bytes  |  경로: world/field/field_decor.gd
+    PixelArt.gd // 픽셀 아트 처리 유틸리티  |  크기: 6,041 bytes  |  경로: utils/PixelArt.gd
+    JobTOP4.gd // 직업 데이터와 능력 정의  |  크기: 5,934 bytes  |  경로: Setting/Job/JobTOP4.gd
+    field_terrain.gd // 필드 지형과 타일 환경 관리  |  크기: 5,702 bytes  |  경로: world/field/field_terrain.gd
+    field_follower.gd // 파티 추종 캐릭터 관리  |  크기: 4,307 bytes  |  경로: world/field/field_follower.gd
+    field_npc.gd // NPC 상태와 상호작용 관리  |  크기: 3,984 bytes  |  경로: world/field/field_npc.gd
+    field_monster.gd // 몬스터 배치와 행동 관리  |  크기: 3,895 bytes  |  경로: world/field/field_monster.gd
+    rankup.gd // 직업 계급 상승 규칙 관리  |  크기: 3,839 bytes  |  경로: Setting/Job/rankup.gd
+    field_path.gd // 월드 또는 구역별 게임 로직  |  크기: 3,667 bytes  |  경로: world/field/field_path.gd
+    Exp.gd // 경험치 획득과 레벨 성장 규칙 관리  |  크기: 3,641 bytes  |  경로: core/Exp.gd
+    field_npc_manager.gd // NPC 상태와 상호작용 관리  |  크기: 3,608 bytes  |  경로: world/field/field_npc_manager.gd
+    CombatSkills.gd // 전투 스킬 데이터와 동작 관리  |  크기: 3,021 bytes  |  경로: core/CombatSkills.gd
+    field_weapon_visual.gd // 월드 또는 구역별 게임 로직  |  크기: 3,001 bytes  |  경로: world/field/field_weapon_visual.gd
+    Race.gd // 종족 데이터와 속성 정의  |  크기: 2,987 bytes  |  경로: Setting/Race.gd
+    SoundFX.gd // 사운드 효과 유틸리티  |  크기: 2,945 bytes  |  경로: utils/SoundFX.gd
+    field_rules.gd // 필드 규칙과 제한 조건 관리  |  크기: 1,907 bytes  |  경로: world/field/field_rules.gd
+    status.gd // 직업 또는 캐릭터 설정 데이터  |  크기: 1,686 bytes  |  경로: Setting/status.gd
+    one-handed sword.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,601 bytes  |  경로: Item/weapon/one-handed sword.gd
+    helmet.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,338 bytes  |  경로: Item/armor/helmet.gd
+    staff.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,287 bytes  |  경로: Item/weapon/staff.gd
+    axe.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,267 bytes  |  경로: Item/weapon/axe.gd
+    bow.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,258 bytes  |  경로: Item/weapon/bow.gd
+    two-handed sword.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,257 bytes  |  경로: Item/weapon/two-handed sword.gd
+    crossbow.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,236 bytes  |  경로: Item/weapon/crossbow.gd
+    spear.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,203 bytes  |  경로: Item/weapon/spear.gd
+    gauntlet.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,199 bytes  |  경로: Item/weapon/gauntlet.gd
+    sickle.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,199 bytes  |  경로: Item/weapon/sickle.gd
+    dagger.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,166 bytes  |  경로: Item/weapon/dagger.gd
+    mace.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,160 bytes  |  경로: Item/weapon/mace.gd
+    claw.gd // 아이템 데이터 또는 동작 정의  |  크기: 1,152 bytes  |  경로: Item/weapon/claw.gd
+    field_asset_overlay.gd // 월드 또는 구역별 게임 로직  |  크기: 693 bytes  |  경로: world/field/field_asset_overlay.gd
+    field_player.gd // 플레이어 필드 상태 관리  |  크기: 630 bytes  |  경로: world/field/field_player.gd
+    field_map_expansion.gd // 경험치 획득과 레벨 성장 규칙 관리  |  크기: 447 bytes  |  경로: world/field/field_map_expansion.gd
+    field_movement.gd // 필드 캐릭터 이동 처리  |  크기: 411 bytes  |  경로: world/field/field_movement.gd
+    field_attack.gd // 전투 공격과 피격 처리  |  크기: 343 bytes  |  경로: world/field/field_attack.gd
+    body.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/armor/body.gd
+    boots.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/armor/boots.gd
+    bracelet.gd // 종족 데이터와 속성 정의  |  크기: 260 bytes  |  경로: Item/accessory/bracelet.gd
+    cloak.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/accessory/cloak.gd
+    cloth.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/armor/cloth.gd
+    earring.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/accessory/earring.gd
+    GameData.gd // 게임 전역 데이터 관리  |  크기: 260 bytes  |  경로: core/GameData.gd
+    gloves.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/armor/gloves.gd
+    JobNomal1.gd // 직업 데이터와 능력 정의  |  크기: 260 bytes  |  경로: Setting/Job/JobNomal1.gd
+    JobNomal2.gd // 직업 데이터와 능력 정의  |  크기: 260 bytes  |  경로: Setting/Job/JobNomal2.gd
+    JobNomal3.gd // 직업 데이터와 능력 정의  |  크기: 260 bytes  |  경로: Setting/Job/JobNomal3.gd
+    JobNomal4.gd // 직업 데이터와 능력 정의  |  크기: 260 bytes  |  경로: Setting/Job/JobNomal4.gd
+    leather.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/armor/leather.gd
+    necklace.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/accessory/necklace.gd
+    plate.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/armor/plate.gd
+    ring.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/accessory/ring.gd
+    shield.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/accessory/shield.gd
+    talisman.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/accessory/talisman.gd
+    whip.gd // 아이템 데이터 또는 동작 정의  |  크기: 260 bytes  |  경로: Item/weapon/whip.gd
+    node_2d.gd // 루트 2D 씬 동작 관리  |  크기: 231 bytes  |  경로: node_2d.gd
+    field_session.gd // 필드 세션 진행 관리  |  크기: 208 bytes  |  경로: world/field/field_session.gd
+
+경로별 스크립트 목록
+
+[(루트)]
+- node_2d.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 루트 2D 씬 동작 관리
+
+[core]
+- CombatSkills.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 전투 스킬 데이터와 동작 관리
+- Exp.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 경험치 획득과 레벨 성장 규칙 관리
+- GameData.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 게임 전역 데이터 관리
+- UIManager.gd // 분류: UI 실행 스크립트 - 공통 UI 관리자 // 역할: 공통 UI 화면 관리
+- WorldBuilder.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 월드와 씬 구성을 지원
+
+[Item/accessory]
+- bracelet.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 종족 데이터와 속성 정의
+- cloak.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- earring.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- necklace.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- ring.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- shield.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- talisman.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+
+[Item/armor]
+- body.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- boots.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- cloth.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- gloves.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- helmet.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- leather.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- plate.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+
+[Item/weapon]
+- axe.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- bow.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- claw.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- crossbow.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- dagger.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- gauntlet.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- mace.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- one-handed sword.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- sickle.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- spear.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- staff.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- two-handed sword.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+- whip.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 아이템 데이터 또는 동작 정의
+
+[Setting]
+- CharacterData.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 캐릭터 기본 데이터 정의
+- NameGenerator.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 캐릭터 이름 생성 규칙 제공
+- Race.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 종족 데이터와 속성 정의
+- status.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 또는 캐릭터 설정 데이터
+
+[Setting/Job]
+- Job.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- job1.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- job2.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- job3.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- job4.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- JobNomal1.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- JobNomal2.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- JobNomal3.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- JobNomal4.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- JobPlus1.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- JobPlus2.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- JobTOP1.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- JobTOP2.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- JobTOP3.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- JobTOP4.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 데이터와 능력 정의
+- rankup.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 직업 계급 상승 규칙 관리
+
+[utils]
+- PixelArt.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 픽셀 아트 처리 유틸리티
+- SoundFX.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 사운드 효과 유틸리티
+
+[world]
+- plaza.gd // 분류: UI 실행 스크립트 - 필드/UI 연동 // 역할: 플라자 구역 상호작용과 로비 UI 관리
+
+[world/field]
+- battle_arena.gd // 분류: UI 실행 스크립트 - 필드/UI 연동 // 역할: 전투 구역과 전투 흐름 관리
+- field.gd // 분류: UI 실행 스크립트 - 필드/UI 연동 // 역할: 월드 또는 구역별 게임 로직
+- field_asset_overlay.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 월드 또는 구역별 게임 로직
+- field_attack.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 전투 공격과 피격 처리
+- field_control.gd // 분류: UI 실행 스크립트 - 필드 제어 UI // 역할: 필드 입력과 선택 표식 UI 제어
+- field_data.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 필드 데이터와 상태 저장
+- field_decor.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 필드 장식 배치 관리
+- field_dialog.gd // 분류: UI 실행 스크립트 - 대화창 UI // 역할: 월드 또는 구역별 게임 로직
+- field_follower.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 파티 추종 캐릭터 관리
+- field_hud.gd // 분류: UI 실행 스크립트 - 상태창 관련 // 역할: 상태창 요약 정보를 HUD에 표시하고 상태창 연동을 담당
+- field_map_expansion.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 경험치 획득과 레벨 성장 규칙 관리
+- field_monster.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 몬스터 배치와 행동 관리
+- field_movement.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 필드 캐릭터 이동 처리
+- field_npc.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: NPC 상태와 상호작용 관리
+- field_npc_manager.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: NPC 상태와 상호작용 관리
+- field_npc_services.gd // 분류: UI 실행 호출 스크립트 - NPC 대화/UI 호출 // 역할: NPC 상태와 상호작용 관리
+- field_party.gd // 분류: UI 실행 호출 스크립트 - 필드/UI 연동 // 역할: 필드 파티 편성 및 상태 관리
+- field_path.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 월드 또는 구역별 게임 로직
+- field_player.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 플레이어 필드 상태 관리
+- field_rules.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 필드 규칙과 제한 조건 관리
+- field_session.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 필드 세션 진행 관리
+- field_skill_controller.gd // 분류: UI 실행 호출 스크립트 - 스킬 관련 UI // 역할: 필드 스킬 사용 제어
+- field_terrain.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 필드 지형과 타일 환경 관리
+- field_unit.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 필드 유닛 상태와 행동 관리
+- field_weapon_visual.gd // 분류: UI를 실행하지 않는 스크립트 - 게임 로직 또는 데이터 스크립트 // 역할: 월드 또는 구역별 게임 로직
+- field_windows.gd // 분류: UI 실행 스크립트 - 상태창 관련 // 역할: 상태창을 포함한 필드 창을 생성하고 열기/닫기 관리
+- ui_placeholder.gd // 분류: UI 실행 스크립트 - 필드/UI 연동 // 역할: 월드 또는 구역별 게임 로직
+
+[world/field/ui]
+- field_chat_window.gd // 분류: UI 실행 스크립트 - 채팅창 UI // 역할: 월드 또는 구역별 게임 로직
+- field_equipment_window.gd // 분류: UI 실행 스크립트 - 장비창 UI // 역할: 월드 또는 구역별 게임 로직
+- field_formation_drop_zone.gd // 분류: UI 실행 스크립트 - 편성 UI // 역할: 월드 또는 구역별 게임 로직
+- field_help_window.gd // 분류: UI 실행 스크립트 - 도움말창 UI // 역할: 월드 또는 구역별 게임 로직
+- field_item_window.gd // 분류: UI 실행 스크립트 - 아이템창 UI // 역할: 월드 또는 구역별 게임 로직
+- field_map_window.gd // 분류: UI 실행 스크립트 - 맵창 UI // 역할: 월드 또는 구역별 게임 로직
+- field_mercenary_formation_tab.gd // 분류: UI 실행 스크립트 - 용병 관리 UI // 역할: 월드 또는 구역별 게임 로직
+- field_mercenary_management_tab.gd // 분류: UI 실행 스크립트 - 용병 관리 UI // 역할: 월드 또는 구역별 게임 로직
+- field_mercenary_window.gd // 분류: UI 실행 스크립트 - 용병 관리 UI // 역할: 월드 또는 구역별 게임 로직
+- field_multi_ui.gd // 분류: UI 실행 스크립트 - 필드 UI // 역할: 월드 또는 구역별 게임 로직
+- field_options_window.gd // 분류: UI 실행 스크립트 - 옵션창 UI // 역할: 월드 또는 구역별 게임 로직
+- field_party_window.gd // 분류: UI 실행 스크립트 - 파티창 UI // 역할: 필드 파티 편성 및 상태 관리
+- field_quest_window.gd // 분류: UI 실행 스크립트 - 퀘스트창 UI // 역할: 월드 또는 구역별 게임 로직
+- field_skill_all_tab.gd // 분류: UI 실행 스크립트 - 스킬 관련 UI // 역할: 월드 또는 구역별 게임 로직
+- field_skill_catalog.gd // 분류: UI 실행 스크립트 - 스킬 관련 UI // 역할: 월드 또는 구역별 게임 로직
+- field_skill_category_tab.gd // 분류: UI 실행 스크립트 - 스킬 관련 UI // 역할: 월드 또는 구역별 게임 로직
+- field_skill_favorites_tab.gd // 분류: UI 실행 스크립트 - 스킬 관련 UI // 역할: 월드 또는 구역별 게임 로직
+- field_skill_tab_base.gd // 분류: UI 실행 스크립트 - 스킬 관련 UI // 역할: 월드 또는 구역별 게임 로직
+- field_skills_window.gd // 분류: UI 실행 스크립트 - 스킬창 UI // 역할: 월드 또는 구역별 게임 로직
+- field_status_information.gd // 분류: UI 실행 스크립트 - 상태창 관련 // 역할: 상태창용 캐릭터 상태 요약 정보를 표시
+- field_status_window.gd // 분류: UI 실행 스크립트 - 상태창 관련 // 역할: 상태창을 직접 구성하고 캐릭터 상태 정보를 표시
+- field_window_resize_handle.gd // 분류: UI 실행 스크립트 - 필드 UI // 역할: 월드 또는 구역별 게임 로직
+
+[world/plaza]
+- character_customizer.gd // 분류: UI 실행 스크립트 - 캐릭터 커스터마이저 UI // 역할: 월드 또는 구역별 게임 로직

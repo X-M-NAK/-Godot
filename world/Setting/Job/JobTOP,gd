@@ -1,0 +1,131 @@
+class_name JobTOPData
+extends RefCounted
+
+# --- 1. 최상위 직업 공통 기준 ---
+const TOP_RANK := JobData.JobRank.TOP
+const DEFAULT_PROMOTE_REQ_LEVEL := 50   # 상위(HIGH) 직업 Lv.50 이상에서 전직
+const DEFAULT_NEXT_PROMOTE_LEVEL := 70  # 최상위 이후 초월/다음 단계 기준
+const DEFAULT_EXTRACT_MIN_LEVEL := 50   # 직업의 정수 추출 가능 레벨 (Lv.50 통일)
+
+# --- 2. 최상위 직업 마스터 데이터 (JobTOP.gd 전용) ---
+const TOP_JOBS := {
+	# =========================================================================
+	# [최상위 직업 - TOP] (상위 직업 Lv.50 전직 / 정수 추출 Lv.50 / 성장합 +5)
+	# =========================================================================
+	"archmage": {
+		"id": "archmage",
+		"name": "대마법사",
+		"rank": JobData.JobRank.TOP,
+		"is_recruitable": false,
+		"description": "심연의 마법 진리를 깨우쳐 대자연의 마력을 자유자재로 다루는 최고위 마법사입니다.",
+		"stat_growth": {"int": 4, "wis": 1},
+		"equip_passive": {
+			"weapon_categories": ["staff", "wand"],
+			"weapon_matk_rate": 0.55,
+			"mdef_rate": 0.15,
+			"desc": "지팡이, 완드 장착 시 무기 마법 공격력 55%, 마법 방어력 15% 증가"
+		},
+		"promote_min_level": DEFAULT_NEXT_PROMOTE_LEVEL,
+		"extract_min_level": DEFAULT_EXTRACT_MIN_LEVEL,
+		"unlock_routes": [
+			{"type": "promote", "prev_job_id": "mage", "required_level": 50, "desc": "마법사 Lv.50 이상에서 전직"},
+			{"type": "use_essence", "item_id": "job_essence_archmage", "start_level": 1, "desc": "직업의 정수(대마법사) 사용 (Lv.1 습득)"}
+		],
+		"max_level_actions": {
+			"extract_item": {"item_id": "job_essence_archmage", "item_name": "직업의 정수(대마법사)"},
+			"promote_targets": []
+		},
+		"promote_requirements": {
+			"prev_job_ids": ["mage"],
+			"required_job_level": 50,
+			"required_skill_mastery": [],
+			"required_items": []
+		}
+	},
+
+	"high_priest": {
+		"id": "high_priest",
+		"name": "대사제",
+		"rank": JobData.JobRank.TOP,
+		"is_recruitable": false,
+		"description": "견습사제부터 이어진 지극한 신앙과 기적의 권능으로 전장을 구원하는 최고위 성직자입니다.",
+		"stat_growth": {"con": 1, "int": 1, "wis": 3},
+		"equip_passive": {
+			"weapon_categories": ["staff", "wand", "mace", "blunt"],
+			"weapon_matk_rate": 0.45,
+			"mdef_rate": 0.25,
+			"desc": "지팡이, 완드, 둔기 장착 시 무기 마법 공격력 45%, 마법 방어력 25% 증가"
+		},
+		"promote_min_level": DEFAULT_NEXT_PROMOTE_LEVEL,
+		"extract_min_level": DEFAULT_EXTRACT_MIN_LEVEL,
+		"unlock_routes": [
+			{"type": "promote", "prev_job_id": "cleric", "required_level": 50, "desc": "성직자 Lv.50 이상에서 전직"},
+			{"type": "use_essence", "item_id": "job_essence_high_priest", "start_level": 1, "desc": "직업의 정수(대사제) 사용 (Lv.1 습득)"}
+		],
+		"max_level_actions": {
+			"extract_item": {"item_id": "job_essence_high_priest", "item_name": "직업의 정수(대사제)"},
+			"promote_targets": []
+		},
+		"promote_requirements": {
+			"prev_job_ids": ["cleric"],
+			"required_job_level": 50,
+			"required_skill_mastery": [],
+			"required_items": []
+		}
+	}
+}
+
+# --- 3. 조회 및 연동 헬퍼 함수 ---
+static func get_job(job_id: String) -> Dictionary:
+	return TOP_JOBS.get(job_id, {})
+
+static func has_job(job_id: String) -> bool:
+	return TOP_JOBS.has(job_id)
+
+static func get_all_top_jobs() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for key in TOP_JOBS:
+		result.append(TOP_JOBS[key])
+	return result
+
+static func get_stat_growth(job_id: String) -> Dictionary:
+	var job: Dictionary = get_job(job_id)
+	return job.get("stat_growth", {}).duplicate()
+
+static func get_equip_passive(job_id: String) -> Dictionary:
+	var job: Dictionary = get_job(job_id)
+	return job.get("equip_passive", {}).duplicate(true)
+
+static func get_promote_min_level(job_id: String) -> int:
+	var job: Dictionary = get_job(job_id)
+	return job.get("promote_min_level", DEFAULT_NEXT_PROMOTE_LEVEL)
+
+static func get_extract_min_level(job_id: String) -> int:
+	var job: Dictionary = get_job(job_id)
+	return job.get("extract_min_level", DEFAULT_EXTRACT_MIN_LEVEL)
+
+static func get_promote_requirements(job_id: String) -> Dictionary:
+	var job: Dictionary = get_job(job_id)
+	return job.get("promote_requirements", {}).duplicate(true)
+
+static func get_extract_item_info(job_id: String) -> Dictionary:
+	var job: Dictionary = get_job(job_id)
+	var actions: Dictionary = job.get("max_level_actions", {})
+	return actions.get("extract_item", {}).duplicate()
+
+static func get_job_by_essence_item(item_id: String) -> Dictionary:
+	for key in TOP_JOBS:
+		var routes: Array = TOP_JOBS[key].get("unlock_routes", [])
+		for route in routes:
+			if route.get("type", "") == "use_essence" and route.get("item_id", "") == item_id:
+				return TOP_JOBS[key]
+	return {}
+
+static func get_top_jobs_from_prev(prev_job_id: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for key in TOP_JOBS:
+		var req: Dictionary = TOP_JOBS[key].get("promote_requirements", {})
+		var prev_ids: Array = req.get("prev_job_ids", [])
+		if prev_ids.has(prev_job_id):
+			result.append(TOP_JOBS[key])
+	return result

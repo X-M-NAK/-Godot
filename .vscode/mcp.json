@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "ziva-godot": {
+      "type": "stdio",
+      "command": "C:\\Users\\PC\\AppData\\Roaming\\ziva-local\\bin\\zivacode.exe",
+      "args": [
+        "--mcp-bridge",
+        "--godot-bin",
+        "C:/Users/PC/Desktop/Create/Godot_v4.8-stable_win64.exe",
+        "--upstream",
+        "http://127.0.0.1:7012/api/mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "godot": {
+      "headers": {
+        "Authorization": "Bearer 60ff8978120d135682758da33b09a432fa77d0599d916489"
+      },
+      "type": "http",
+      "url": "http://127.0.0.1:8790/mcp"
+    }
+  }
+}

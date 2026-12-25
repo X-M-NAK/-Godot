@@ -1,0 +1,81 @@
+class_name StaffData
+extends RefCounted
+
+const ITEMS := [
+	{
+		"id": "stf_01",
+		"name": "나무 지팡이",
+		"slot": "weapon",
+		"category": "staff",
+		"atk": 5,
+		"matk": 8,
+		"range": 3,
+		"bonus_stats": { },
+		"special": [],
+		"price": 60,
+	},
+	{
+		"id": "stf_02",
+		"name": "낡은 떡갈나무 지팡이",
+		"slot": "weapon",
+		"category": "staff",
+		"atk": 9,
+		"matk": 15,
+		"range": 3,
+		"bonus_stats": { },
+		"special": [],
+		"price": 145,
+	},
+	{
+		"id": "stf_03",
+		"name": "철장",
+		"slot": "weapon",
+		"category": "staff",
+		"atk": 15,
+		"matk": 24,
+		"range": 4,
+		"bonus_stats": { },
+		"special": [],
+		"price": 340,
+	},
+	{
+		"id": "stf_04",
+		"name": "케뤼케이온",
+		"slot": "weapon",
+		"category": "staff",
+		"atk": 22,
+		"matk": 40,
+		"range": 4,
+		"bonus_stats": { },
+		"special": [],
+		"price": 1050,
+	},
+	{
+		"id": "stf_05",
+		"name": "아스클레피오스의 지팡이",
+		"slot": "weapon",
+		"category": "staff",
+		"atk": 28,
+		"matk": 56,
+		"range": 4,
+		"bonus_stats": { },
+		"special": [],
+		"price": 1950,
+	},
+	{
+		"id": "stf_06",
+		"name": "감바테인",
+		"slot": "weapon",
+		"category": "staff",
+		"atk": 38,
+		"matk": 76,
+		"range": 5,
+		"bonus_stats": { },
+		"special": [],
+		"price": 3600,
+	},
+]
+
+
+static func get_all() -> Array:
+	return ITEMS

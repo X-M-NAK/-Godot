@@ -1,0 +1,2 @@
+class_name InventoryEquipmentTab
+extends InventoryTabBase
