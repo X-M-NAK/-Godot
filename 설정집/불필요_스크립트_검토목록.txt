@@ -2,7 +2,7 @@
 작성 기준: 현재 프로젝트의 메인 씬과 코드에서 확인 가능한 정적 참조
 
 [확인 기준 및 주의]
-- project.godot의 메인 씬은 node_2d.tscn이며, Hero Raising/core/Main.gd가 Hero Raising/scenes/world/grassland_field.tscn을 불러옵니다.
+- project.godot의 메인 씬은 node_2d.tscn이며, A Story of Growth/core/Main.gd가 A Story of Growth/scenes/world/grassland_field.tscn을 불러옵니다.
 - 애드온/MCP 플러그인 스크립트는 이 목록에서 제외했습니다.
 - 아래 항목은 현재 게임 흐름에서 참조되지 않거나 별도 씬/미연결 기능에 속하는 후보입니다.
 - 미사용 가능성만으로 삭제를 확정할 수는 없습니다. 씬 전환 계획, 저장 데이터, 향후 기능을 확인한 뒤 삭제하세요.
@@ -52,5 +52,5 @@
 - 설정집/Item/weapon/whip.gd
 
 [별도 안내]
-- Hero Raising/core/Exp.gd, Hero Raising/core/CombatSkills.gd, Hero Raising/utils/NameGenerator.gd, Hero Raising/utils/PixelArt.gd는 현재 필드 게임 코드에서 사용처가 확인됩니다.
-- battle_demo.tscn, plaza.tscn과 미사용 field 및 utils 스크립트는 프로젝트 참조가 없어 삭제했습니다. grassland_field.tscn은 Hero Raising/scenes/world/에 보관합니다.
+- A Story of Growth/core/Exp.gd, A Story of Growth/core/CombatSkills.gd, A Story of Growth/utils/NameGenerator.gd, A Story of Growth/utils/PixelArt.gd는 현재 필드 게임 코드에서 사용처가 확인됩니다.
+- battle_demo.tscn, plaza.tscn과 미사용 field 및 utils 스크립트는 프로젝트 참조가 없어 삭제했습니다. grassland_field.tscn은 A Story of Growth/scenes/world/에 보관합니다.

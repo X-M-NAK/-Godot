@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccpxjrimnogk5"]
 
-[ext_resource type="Script" uid="uid://rfrdgf2nye7a" path="res://Hero Raising/core/Main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://rfrdgf2nye7a" path="res://A Story of Growth/core/Main.gd" id="1_main"]
 
 [node name="Node2D" type="Node2D" unique_id=712916228]
 script = ExtResource("1_main")

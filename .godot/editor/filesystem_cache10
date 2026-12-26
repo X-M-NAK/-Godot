@@ -1,8 +1,99 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1798166333
-AGENTS.md::TextFile::-1::1798164349::0::1::::<><><>0<>0<><>::
+::res://::1798261626
+AGENTS.md::TextFile::-1::1798177367::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::6882720719595825394::1797145315::1797865937::1::::<><><>0<>0<>73087f44a16ee578ea2ce406e54a6935<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-node_2d.tscn::PackedScene::4945598189770479050::1798164532::0::1::::<><><>0<>0<><>::uid://rfrdgf2nye7a::::res://Hero Raising/core/Main.gd
+node_2d.tscn::PackedScene::4945598189770479050::1798177335::0::1::::<><><>0<>0<><>::uid://rfrdgf2nye7a::::res://A Story of Growth/core/Main.gd
+::res://A Story of Growth/::1798166515
+AGENTS.md::TextFile::-1::1798177367::0::1::::<><><>0<>0<><>::
+::res://A Story of Growth/core/::1798177337
+CombatSkills.gd::GDScript::2138092456932534145::1797848633::0::1::::CombatSkills<>RefCounted<><>0<>0<><>::
+Exp.gd::GDScript::3627076595497209888::1798169424::0::1::::ExpSystem<>RefCounted<><>0<>0<><>::
+Main.gd::GDScript::1204570100984794752::1798177337::0::1::::<>Node2D<><>0<>0<><>::
+::res://A Story of Growth/data/::1798162344
+FieldData.gd::GDScript::8919462489087358046::1797947014::0::1::::FieldData<>RefCounted<><>0<>0<><>::
+::res://A Story of Growth/data/items/::1798162312
+::res://A Story of Growth/data/items/weapons/::1798162344
+axe.gd::GDScript::6230638231674627591::1797179377::0::1::::AxeData<>RefCounted<><>0<>0<><>::
+bow.gd::GDScript::4076245814982579635::1797179414::0::1::::BowData<>RefCounted<><>0<>0<><>::
+claw.gd::GDScript::3258124106984267884::1797179460::0::1::::ClawData<>RefCounted<><>0<>0<><>::
+crossbow.gd::GDScript::6383392619558439489::1797179423::0::1::::CrossbowData<>RefCounted<><>0<>0<><>::
+dagger.gd::GDScript::1760409138064959811::1797179324::0::1::::DaggerData<>RefCounted<><>0<>0<><>::
+gauntlet.gd::GDScript::1143398133844849500::1797179451::0::1::::GauntletData<>RefCounted<><>0<>0<><>::
+mace.gd::GDScript::4260380364837406288::1797179405::0::1::::MaceData<>RefCounted<><>0<>0<><>::
+one-handed sword.gd::GDScript::3738924699650145317::1797179348::0::1::::OneHandedSwordData<>RefCounted<><>0<>0<><>::
+sickle.gd::GDScript::8215519968366316695::1797179469::0::1::::SickleData<>RefCounted<><>0<>0<><>::
+spear.gd::GDScript::2640202476972667466::1797179369::0::1::::SpearData<>RefCounted<><>0<>0<><>::
+staff.gd::GDScript::2599067816577691080::1797179431::0::1::::StaffData<>RefCounted<><>0<>0<><>::
+two-handed sword.gd::GDScript::4214671555497428359::1797179356::0::1::::TwoHandedSwordData<>RefCounted<><>0<>0<><>::
+::res://A Story of Growth/managers/::1798162312
+::res://A Story of Growth/managers/field/::1798162336
+field.gd::GDScript::5319378425182262291::1798181166::0::1::::GrasslandField<>Node2D<><>0<>0<><>::
+field_asset_overlay.gd::GDScript::3228770840821034504::1797945978::0::1::::FieldAssetOverlay<>Node2D<><>0<>0<><>::
+field_control.gd::GDScript::7747661486246901636::1798181392::0::1::::FieldControl<>Node<><>0<>0<><>::
+field_decor.gd::GDScript::28454159516585385::1797946254::0::1::::FieldDecor<>RefCounted<><>0<>0<><>::
+field_npc_manager.gd::GDScript::3826534306095385240::1797939881::0::1::::FieldNPCManager<>RefCounted<><>0<>0<><>::
+field_npc_services.gd::GDScript::3160848055958500735::1798181166::0::1::::FieldNPCServices<>Node<><>0<>0<><>::
+field_party.gd::GDScript::5303536510665114019::1798181345::0::1::::FieldParty<>Node2D<><>0<>0<><>::
+field_path.gd::GDScript::520784424206972491::1797850446::0::1::::FieldPath<>RefCounted<><>0<>0<><>::
+field_rules.gd::GDScript::3887797804867489329::1797850265::0::1::::FieldRules<>RefCounted<><>0<>0<><>::
+field_skill_controller.gd::GDScript::8917098984014659535::1798174230::0::1::::FieldSkillController<>RefCounted<><>0<>0<><>::
+field_terrain.gd::GDScript::1532200466773552501::1797946752::0::1::::FieldTerrain<>RefCounted<><>0<>0<><>::
+::res://A Story of Growth/scenes/::1798166515
+::res://A Story of Growth/scenes/world/::1798166515
+grassland_field.tscn::PackedScene::183754040229090332::1798177356::0::1::::<><><>0<>0<><>::uid://ch10ndvmvdegp::::res://A Story of Growth/managers/field/field.gd<>uid://byqm2wpfsnag7::::res://A Story of Growth/units/field/field_player.gd<>uid://bc6vf80tatbyw::::res://assets/field/tiles/grass.png<>uid://bh4mmjvewo5e0::::res://assets/field/tiles/grass_flower.png<>uid://dp4aed6da1b3c::::res://A Story of Growth/ui/field/field_hud.gd<>uid://ble0gy2wpq83t::::res://assets/field/tiles/dirt.png<>uid://crvs0m6435k4u::::res://assets/field/tiles/water.png<>uid://dvp2wo6muaswy::::res://assets/field/tiles/sand.png<>uid://d0x5gl0iw657k::::res://assets/field/tiles/forest_floor.png<>uid://cesfqupkmjf1e::::res://assets/field/tiles/cliff.png<>uid://725fkjpndrrv::::res://assets/field/tiles/bridge.png
+::res://A Story of Growth/ui/::1798162344
+::res://A Story of Growth/ui/field/::1798177338
+field_chat_window.gd::GDScript::8801815906445883258::1798175594::0::1::::FieldChatWindow<>VBoxContainer<><>0<>0<><>::
+field_dialog.gd::GDScript::6374194877058548524::1797849153::0::1::::FieldDialog<>CanvasLayer<><>0<>0<><>::
+field_equipment_window.gd::GDScript::3235626812862138991::1797939723::0::1::::FieldEquipmentWindow<>VBoxContainer<><>0<>0<><>::
+field_formation_drop_zone.gd::GDScript::2684591558793368952::1797947006::0::1::::FieldFormationDropZone<>VBoxContainer<><>0<>0<><>::
+field_help_window.gd::GDScript::3363572569486734581::1798181166::0::1::::FieldHelpWindow<>VBoxContainer<><>0<>0<><>::
+field_hud.gd::GDScript::8271969009289459630::1798181166::0::1::::FieldHUD<>CanvasLayer<><>0<>0<><>::
+field_item_window.gd::GDScript::5337340434898937769::1798178201::0::1::::FieldItemWindow<>VBoxContainer<><>0<>0<><>::
+field_map_window.gd::GDScript::2087202244692363980::1797939724::0::1::::FieldMapWindow<>VBoxContainer<><>0<>0<><>::
+field_mercenary_formation_tab.gd::GDScript::6683824336423821026::1797947004::0::1::::FieldMercenaryFormationTab<>VBoxContainer<><>0<>0<><>::
+field_mercenary_management_tab.gd::GDScript::8307039060593937398::1797951858::0::1::::FieldMercenaryManagementTab<>VBoxContainer<><>0<>0<><>::
+field_mercenary_window.gd::GDScript::2118769840620429718::1797951854::0::1::::FieldMercenaryWindow<>VBoxContainer<><>0<>0<><>::
+field_multi_ui.gd::GDScript::7525220082096663392::1798169424::0::1::::FieldMultiUI<>PanelContainer<><>0<>0<><>::
+field_options_advanced_tab.gd::GDScript::9033888866956639993::1798172498::0::1::::FieldOptionsAdvancedTab<>VBoxContainer<><>0<>0<><>::
+field_options_basic_tab.gd::GDScript::5947513759728651529::1798175594::0::1::::FieldOptionsBasicTab<>VBoxContainer<><>0<>0<><>::
+field_options_shortcuts_tab.gd::GDScript::7971630766880394467::1798034403::0::1::::FieldOptionsShortcutsTab<>VBoxContainer<><>0<>0<><>::
+field_options_theme_tab.gd::GDScript::6484241862856792220::1798174174::0::1::::FieldOptionsThemeTab<>VBoxContainer<><>0<>0<><>::
+field_options_window.gd::GDScript::7982494483855246444::1798177356::0::1::::FieldOptionsWindow<>VBoxContainer<><>0<>0<><>::
+field_party_window.gd::GDScript::6213144200334073249::1797939724::0::1::::FieldPartyWindow<>VBoxContainer<><>0<>0<><>::
+field_quest_window.gd::GDScript::3924923262595429887::1797939633::0::1::::FieldQuestWindow<>VBoxContainer<><>0<>0<><>::
+field_skills_window.gd::GDScript::3413597778541681740::1798177356::0::1::::FieldSkillsWindow<>VBoxContainer<><>0<>0<><>::
+field_skill_all_tab.gd::GDScript::6773595312911188195::1797952144::0::1::::FieldSkillAllTab<>FieldSkillTabBase<><>0<>0<><>::
+field_skill_catalog.gd::GDScript::5214902438012633905::1798177337::0::1::::FieldSkillCatalog<>Node<><>0<>0<><>::
+field_skill_category_tab.gd::GDScript::4492105922527256834::1797951889::0::1::::FieldSkillCategoryTab<>FieldSkillTabBase<><>0<>0<><>::
+field_skill_favorites_tab.gd::GDScript::5475367864852465709::1797952146::0::1::::FieldSkillFavoritesTab<>FieldSkillTabBase<><>0<>0<><>::
+field_skill_tab_base.gd::GDScript::1970539768723691544::1798177338::0::1::::FieldSkillTabBase<>VBoxContainer<><>0<>0<><>::
+field_status_information.gd::GDScript::7780233728076599451::1797945792::0::1::::FieldStatusInformation<>PanelContainer<><>0<>0<><>::
+field_status_window.gd::GDScript::6646709287545404069::1797946249::0::1::::FieldStatusWindow<>VBoxContainer<><>0<>0<><>::
+field_windows.gd::GDScript::2644804917818599237::1798178201::0::1::::FieldWindows<>CanvasLayer<><>0<>0<><>::
+::res://A Story of Growth/ui/field/inventory_tabs/::1798034441
+inventory_accessory_tab.gd::GDScript::76742253384176387::1798034430::0::1::::InventoryAccessoryTab<>InventoryTabBase<><>0<>0<><>::
+inventory_all_tab.gd::GDScript::2146970794715137775::1798034426::0::1::::InventoryAllTab<>InventoryTabBase<><>0<>0<><>::
+inventory_consumables_tab.gd::GDScript::3567856304956707564::1798034432::0::1::::InventoryConsumablesTab<>InventoryTabBase<><>0<>0<><>::
+inventory_equipment_tab.gd::GDScript::6895497389526993010::1798034428::0::1::::InventoryEquipmentTab<>InventoryTabBase<><>0<>0<><>::
+inventory_materials_tab.gd::GDScript::436361105317688618::1798034439::0::1::::InventoryMaterialsTab<>InventoryTabBase<><>0<>0<><>::
+inventory_other_tab.gd::GDScript::1529281038444121600::1798034441::0::1::::InventoryOtherTab<>InventoryTabBase<><>0<>0<><>::
+inventory_quest_tab.gd::GDScript::2416855353084216076::1798034437::0::1::::InventoryQuestTab<>InventoryTabBase<><>0<>0<><>::
+inventory_scrolls_tab.gd::GDScript::4797740626712269109::1798034435::0::1::::InventoryScrollsTab<>InventoryTabBase<><>0<>0<><>::
+inventory_tab_base.gd::GDScript::7789285363858656845::1798034424::0::1::::InventoryTabBase<>VBoxContainer<><>0<>0<><>::
+::res://A Story of Growth/units/::1798162312
+::res://A Story of Growth/units/field/::1798162336
+field_attack.gd::GDScript::1421306887250924499::1797945622::0::1::::FieldAttack<>RefCounted<><>0<>0<><>::
+field_follower.gd::GDScript::1264885602202636266::1798181153::0::1::::FieldFollower<>FieldUnit<><>0<>0<><>::
+field_monster.gd::GDScript::7299935316437960443::1797850318::0::1::::FieldMonster<>FieldUnit<><>0<>0<><>::
+field_movement.gd::GDScript::8270456262097570768::1797945619::0::1::::FieldMovement<>RefCounted<><>0<>0<><>::
+field_npc.gd::GDScript::344755709219858483::1797853783::0::1::::FieldNPC<>Node2D<><>0<>0<><>::
+field_player.gd::GDScript::4104760974356976212::1797850292::0::1::::FieldPlayer<>FieldUnit<><>0<>0<><>::
+field_unit.gd::GDScript::7152809286060902282::1797946077::0::1::::FieldUnit<>CharacterBody2D<><>0<>0<><>::
+field_weapon_visual.gd::GDScript::8315650628389202520::1797854118::0::1::::FieldWeaponVisual<>Node2D<><>0<>0<><>::
+::res://A Story of Growth/utils/::1798162344
+NameGenerator.gd::GDScript::4744530654241977355::1797409393::0::1::::NameGenerator<>RefCounted<><>0<>0<><>::
+PixelArt.gd::GDScript::3465124263126179798::1798036716::0::1::::PixelArt<>RefCounted<><>0<>0<><>::
 ::res://addons/::1798163894
 ::res://addons/GDQuest_GDScript_formatter/::1797172119
 install_and_update.gd::GDScript::4915964589463722572::1797172119::0::1::::<>Node<><>0<>1<><>::
@@ -216,7 +307,7 @@ ziva_agent.gdextension::GDExtension::4529844308398739034::1797846226::0::1::::<>
 ::res://addons/ziva_agent/bin/linux_x86_64/::1797846226
 ::res://addons/ziva_agent/bin/macos/::1797846226
 ::res://addons/ziva_agent/bin/windows_arm64/::1797846226
-::res://addons/ziva_agent/bin/windows_x86_64/::1798166533
+::res://addons/ziva_agent/bin/windows_x86_64/::1798261620
 ::res://assets/::1798036366
 ::res://assets/characters/::1797848642
 archer.png::CompressedTexture2D::5838556858629670229::1797848606::1797848642::1::::<><><>0<>0<>b1d3885b37e3368bee98798799ece6d2<>res://.godot/imported/archer.png-7d96647907759fe0a5b646cd862b7816.ctex::
@@ -1498,103 +1589,12 @@ qv_goblin.png::CompressedTexture2D::5860764345932485219::1797848597::1797848597:
 qv_lancer.png::CompressedTexture2D::3401694793572892444::1797848577::1797848577::1::::<><><>0<>0<>d1c9fcf88dafbd6b4dd11b45b72b0d7c<>res://.godot/imported/qv_lancer.png-cd9444f66a57b2670e7c51c13f9f278d.ctex::
 qv_swordsman.png::CompressedTexture2D::3871828323358179631::1797848578::1797848578::1::::<><><>0<>0<>5fade0c26a5f8289a0e605104e2820bf<>res://.godot/imported/qv_swordsman.png-cc323cd8f5ba8059e69649ddec98fa68.ctex::
 qv_villager.png::::-1::1797848577::0::0::::<><><>0<>0<><>::
-::res://Hero Raising/::1798166515
-AGENTS.md::TextFile::-1::1798164349::0::1::::<><><>0<>0<><>::
-::res://Hero Raising/core/::1798162344
-CombatSkills.gd::GDScript::2138092456932534145::1797848633::0::1::::CombatSkills<>RefCounted<><>0<>0<><>::
-Exp.gd::GDScript::3627076595497209888::1798036585::0::1::::ExpSystem<>RefCounted<><>0<>0<><>::
-Main.gd::GDScript::1204570100984794752::1798166521::0::1::::<>Node2D<><>0<>0<><>::
-::res://Hero Raising/data/::1798162344
-FieldData.gd::GDScript::8919462489087358046::1797947014::0::1::::FieldData<>RefCounted<><>0<>0<><>::
-::res://Hero Raising/data/items/::1798162312
-::res://Hero Raising/data/items/weapons/::1798162344
-axe.gd::GDScript::6230638231674627591::1797179377::0::1::::AxeData<>RefCounted<><>0<>0<><>::
-bow.gd::GDScript::4076245814982579635::1797179414::0::1::::BowData<>RefCounted<><>0<>0<><>::
-claw.gd::GDScript::3258124106984267884::1797179460::0::1::::ClawData<>RefCounted<><>0<>0<><>::
-crossbow.gd::GDScript::6383392619558439489::1797179423::0::1::::CrossbowData<>RefCounted<><>0<>0<><>::
-dagger.gd::GDScript::1760409138064959811::1797179324::0::1::::DaggerData<>RefCounted<><>0<>0<><>::
-gauntlet.gd::GDScript::1143398133844849500::1797179451::0::1::::GauntletData<>RefCounted<><>0<>0<><>::
-mace.gd::GDScript::4260380364837406288::1797179405::0::1::::MaceData<>RefCounted<><>0<>0<><>::
-one-handed sword.gd::GDScript::3738924699650145317::1797179348::0::1::::OneHandedSwordData<>RefCounted<><>0<>0<><>::
-sickle.gd::GDScript::8215519968366316695::1797179469::0::1::::SickleData<>RefCounted<><>0<>0<><>::
-spear.gd::GDScript::2640202476972667466::1797179369::0::1::::SpearData<>RefCounted<><>0<>0<><>::
-staff.gd::GDScript::2599067816577691080::1797179431::0::1::::StaffData<>RefCounted<><>0<>0<><>::
-two-handed sword.gd::GDScript::4214671555497428359::1797179356::0::1::::TwoHandedSwordData<>RefCounted<><>0<>0<><>::
-::res://Hero Raising/managers/::1798162312
-::res://Hero Raising/managers/field/::1798162336
-field.gd::GDScript::5319378425182262291::1798164532::0::1::::GrasslandField<>Node2D<><>0<>0<><>::
-field_asset_overlay.gd::GDScript::3228770840821034504::1797945978::0::1::::FieldAssetOverlay<>Node2D<><>0<>0<><>::
-field_control.gd::GDScript::7747661486246901636::1798033671::0::1::::FieldControl<>Node<><>0<>0<><>::
-field_decor.gd::GDScript::28454159516585385::1797946254::0::1::::FieldDecor<>RefCounted<><>0<>0<><>::
-field_npc_manager.gd::GDScript::3826534306095385240::1797939881::0::1::::FieldNPCManager<>RefCounted<><>0<>0<><>::
-field_npc_services.gd::GDScript::3160848055958500735::1797939804::0::1::::FieldNPCServices<>Node<><>0<>0<><>::
-field_party.gd::GDScript::5303536510665114019::1798036458::0::1::::FieldParty<>Node2D<><>0<>0<><>::
-field_path.gd::GDScript::520784424206972491::1797850446::0::1::::FieldPath<>RefCounted<><>0<>0<><>::
-field_rules.gd::GDScript::3887797804867489329::1797850265::0::1::::FieldRules<>RefCounted<><>0<>0<><>::
-field_skill_controller.gd::GDScript::8917098984014659535::1797945627::0::1::::FieldSkillController<>RefCounted<><>0<>0<><>::
-field_terrain.gd::GDScript::1532200466773552501::1797946752::0::1::::FieldTerrain<>RefCounted<><>0<>0<><>::
-::res://Hero Raising/scenes/::1798166515
-::res://Hero Raising/scenes/world/::1798166515
-grassland_field.tscn::PackedScene::183754040229090332::1798164532::0::1::::<><><>0<>0<><>::uid://ch10ndvmvdegp::::res://Hero Raising/managers/field/field.gd<>uid://byqm2wpfsnag7::::res://Hero Raising/units/field/field_player.gd<>uid://bc6vf80tatbyw::::res://assets/field/tiles/grass.png<>uid://bh4mmjvewo5e0::::res://assets/field/tiles/grass_flower.png<>uid://dp4aed6da1b3c::::res://Hero Raising/ui/field/field_hud.gd<>uid://ble0gy2wpq83t::::res://assets/field/tiles/dirt.png<>uid://crvs0m6435k4u::::res://assets/field/tiles/water.png<>uid://dvp2wo6muaswy::::res://assets/field/tiles/sand.png<>uid://d0x5gl0iw657k::::res://assets/field/tiles/forest_floor.png<>uid://cesfqupkmjf1e::::res://assets/field/tiles/cliff.png<>uid://725fkjpndrrv::::res://assets/field/tiles/bridge.png
-::res://Hero Raising/ui/::1798162344
-::res://Hero Raising/ui/field/::1798162354
-field_chat_window.gd::GDScript::8801815906445883258::1797939613::0::1::::FieldChatWindow<>VBoxContainer<><>0<>0<><>::
-field_dialog.gd::GDScript::6374194877058548524::1797849153::0::1::::FieldDialog<>CanvasLayer<><>0<>0<><>::
-field_equipment_window.gd::GDScript::3235626812862138991::1797939723::0::1::::FieldEquipmentWindow<>VBoxContainer<><>0<>0<><>::
-field_formation_drop_zone.gd::GDScript::2684591558793368952::1797947006::0::1::::FieldFormationDropZone<>VBoxContainer<><>0<>0<><>::
-field_help_window.gd::GDScript::3363572569486734581::1797939724::0::1::::FieldHelpWindow<>VBoxContainer<><>0<>0<><>::
-field_hud.gd::GDScript::8271969009289459630::1797946003::0::1::::FieldHUD<>CanvasLayer<><>0<>0<><>::
-field_item_window.gd::GDScript::5337340434898937769::1798164532::0::1::::FieldItemWindow<>VBoxContainer<><>0<>0<><>::
-field_map_window.gd::GDScript::2087202244692363980::1797939724::0::1::::FieldMapWindow<>VBoxContainer<><>0<>0<><>::
-field_mercenary_formation_tab.gd::GDScript::6683824336423821026::1797947004::0::1::::FieldMercenaryFormationTab<>VBoxContainer<><>0<>0<><>::
-field_mercenary_management_tab.gd::GDScript::8307039060593937398::1797951858::0::1::::FieldMercenaryManagementTab<>VBoxContainer<><>0<>0<><>::
-field_mercenary_window.gd::GDScript::2118769840620429718::1797951854::0::1::::FieldMercenaryWindow<>VBoxContainer<><>0<>0<><>::
-field_multi_ui.gd::GDScript::7525220082096663392::1797956305::0::1::::FieldMultiUI<>PanelContainer<><>0<>0<><>::
-field_options_placeholder_tab.gd::GDScript::8618795395691272759::1797956154::0::1::::FieldOptionsPlaceholderTab<>VBoxContainer<><>0<>0<><>::
-field_options_shortcuts_tab.gd::GDScript::7971630766880394467::1798034403::0::1::::FieldOptionsShortcutsTab<>VBoxContainer<><>0<>0<><>::
-field_options_theme_tab.gd::GDScript::6484241862856792220::1797956344::0::1::::FieldOptionsThemeTab<>VBoxContainer<><>0<>0<><>::
-field_options_window.gd::GDScript::7982494483855246444::1798164532::0::1::::FieldOptionsWindow<>VBoxContainer<><>0<>0<><>::
-field_party_window.gd::GDScript::6213144200334073249::1797939724::0::1::::FieldPartyWindow<>VBoxContainer<><>0<>0<><>::
-field_quest_window.gd::GDScript::3924923262595429887::1797939633::0::1::::FieldQuestWindow<>VBoxContainer<><>0<>0<><>::
-field_skills_window.gd::GDScript::3413597778541681740::1798164532::0::1::::FieldSkillsWindow<>VBoxContainer<><>0<>0<><>::
-field_skill_all_tab.gd::GDScript::6773595312911188195::1797952144::0::1::::FieldSkillAllTab<>FieldSkillTabBase<><>0<>0<><>::
-field_skill_catalog.gd::GDScript::5214902438012633905::1798164532::0::1::::FieldSkillCatalog<>Node<><>0<>0<><>::
-field_skill_category_tab.gd::GDScript::4492105922527256834::1797951889::0::1::::FieldSkillCategoryTab<>FieldSkillTabBase<><>0<>0<><>::
-field_skill_favorites_tab.gd::GDScript::5475367864852465709::1797952146::0::1::::FieldSkillFavoritesTab<>FieldSkillTabBase<><>0<>0<><>::
-field_skill_tab_base.gd::GDScript::1970539768723691544::1798164532::0::1::::FieldSkillTabBase<>VBoxContainer<><>0<>0<><>::
-field_status_information.gd::GDScript::7780233728076599451::1797945792::0::1::::FieldStatusInformation<>PanelContainer<><>0<>0<><>::
-field_status_window.gd::GDScript::6646709287545404069::1797946249::0::1::::FieldStatusWindow<>VBoxContainer<><>0<>0<><>::
-field_windows.gd::GDScript::2644804917818599237::1798164532::0::1::::FieldWindows<>CanvasLayer<><>0<>0<><>::
-::res://Hero Raising/ui/field/inventory_tabs/::1798034441
-inventory_accessory_tab.gd::GDScript::76742253384176387::1798034430::0::1::::InventoryAccessoryTab<>InventoryTabBase<><>0<>0<><>::
-inventory_all_tab.gd::GDScript::2146970794715137775::1798034426::0::1::::InventoryAllTab<>InventoryTabBase<><>0<>0<><>::
-inventory_consumables_tab.gd::GDScript::3567856304956707564::1798034432::0::1::::InventoryConsumablesTab<>InventoryTabBase<><>0<>0<><>::
-inventory_equipment_tab.gd::GDScript::6895497389526993010::1798034428::0::1::::InventoryEquipmentTab<>InventoryTabBase<><>0<>0<><>::
-inventory_materials_tab.gd::GDScript::436361105317688618::1798034439::0::1::::InventoryMaterialsTab<>InventoryTabBase<><>0<>0<><>::
-inventory_other_tab.gd::GDScript::1529281038444121600::1798034441::0::1::::InventoryOtherTab<>InventoryTabBase<><>0<>0<><>::
-inventory_quest_tab.gd::GDScript::2416855353084216076::1798034437::0::1::::InventoryQuestTab<>InventoryTabBase<><>0<>0<><>::
-inventory_scrolls_tab.gd::GDScript::4797740626712269109::1798034435::0::1::::InventoryScrollsTab<>InventoryTabBase<><>0<>0<><>::
-inventory_tab_base.gd::GDScript::7789285363858656845::1798034424::0::1::::InventoryTabBase<>VBoxContainer<><>0<>0<><>::
-::res://Hero Raising/units/::1798162312
-::res://Hero Raising/units/field/::1798162336
-field_attack.gd::GDScript::1421306887250924499::1797945622::0::1::::FieldAttack<>RefCounted<><>0<>0<><>::
-field_follower.gd::GDScript::1264885602202636266::1797946001::0::1::::FieldFollower<>FieldUnit<><>0<>0<><>::
-field_monster.gd::GDScript::7299935316437960443::1797850318::0::1::::FieldMonster<>FieldUnit<><>0<>0<><>::
-field_movement.gd::GDScript::8270456262097570768::1797945619::0::1::::FieldMovement<>RefCounted<><>0<>0<><>::
-field_npc.gd::GDScript::344755709219858483::1797853783::0::1::::FieldNPC<>Node2D<><>0<>0<><>::
-field_player.gd::GDScript::4104760974356976212::1797850292::0::1::::FieldPlayer<>FieldUnit<><>0<>0<><>::
-field_unit.gd::GDScript::7152809286060902282::1797946077::0::1::::FieldUnit<>CharacterBody2D<><>0<>0<><>::
-field_weapon_visual.gd::GDScript::8315650628389202520::1797854118::0::1::::FieldWeaponVisual<>Node2D<><>0<>0<><>::
-::res://Hero Raising/utils/::1798162344
-NameGenerator.gd::GDScript::4744530654241977355::1797409393::0::1::::NameGenerator<>RefCounted<><>0<>0<><>::
-PixelArt.gd::GDScript::3465124263126179798::1798036716::0::1::::PixelArt<>RefCounted<><>0<>0<><>::
-::res://설정집/::1798166528
-API key.txt::TextFile::-1::1798041602::0::1::::<><><>0<>0<><>::
+::res://설정집/::1798166926
 Job정리목록.txt::TextFile::-1::1797439350::0::1::::<><><>0<>0<><>::
 ●캐릭터 모션 에셋 제작 사이트.txt::TextFile::-1::1797951927::0::1::::<><><>0<>0<><>::
-명령서.txt::TextFile::-1::1797957406::0::1::::<><><>0<>0<><>::
-불필요_스크립트_검토목록.txt::TextFile::-1::1798166521::0::1::::<><><>0<>0<><>::
-스크립트_목록.txt::TextFile::-1::1798166347::0::1::::<><><>0<>0<><>::
+명령서.txt::TextFile::-1::1798181896::0::1::::<><><>0<>0<><>::
+불필요_스크립트_검토목록.txt::TextFile::-1::1798177374::0::1::::<><><>0<>0<><>::
+스크립트_목록.txt::TextFile::-1::1798177374::0::1::::<><><>0<>0<><>::
 ::res://설정집/core/::1798162344
 GameData.gd::GDScript::6939188864370229315::1797171375::0::1::::<>Node<><>0<>0<><>::
 UIManager.gd::GDScript::5649918468792515899::1797174040::0::1::::UIManager<>CanvasLayer<><>0<>0<><>::
