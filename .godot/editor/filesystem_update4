@@ -11,3 +11,6 @@ res://A Story of Growth/ui/interface/team/team_management_tab.gd
 res://A Story of Growth/managers/field/field_control.gd
 res://A Story of Growth/managers/field/party/FieldParty.gd
 res://A Story of Growth/ui/interface/status/StatusStatsTab.gd
+res://A Story of Growth/core/Exp.gd
+res://A Story of Growth/data/FieldData.gd
+res://A Story of Growth/managers/field/field.gd

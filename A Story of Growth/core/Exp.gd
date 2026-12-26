@@ -10,8 +10,6 @@ const MAX_EXP_CAP_MULTIPLIER: int = 10
 const EXP_DISTRIBUTION_EQUAL: String = "equal"
 const EXP_DISTRIBUTION_CONTRIBUTION: String = "contribution"
 
-static var _max_exp_cap_cache: int = -1
-
 
 static func get_required_char_exp(char_level: int) -> int:
 	if char_level < 1 or char_level >= MAX_CHAR_LEVEL:
@@ -36,11 +34,11 @@ static func get_max_exp_cap(char_level: int = 1, owned_jobs: Dictionary = {}) ->
 
 static func gain_exp(current_exp: int, gained_exp: int, max_exp_cap: int = -1) -> int:
 	var effective_cap: int = get_max_exp_cap() if max_exp_cap < 0 else maxi(max_exp_cap, 0)
-	var safe_current: int = clampi(current_exp, 0, max_exp_cap)
+	var safe_current: int = clampi(current_exp, 0, effective_cap)
 	if gained_exp <= 0:
 		return safe_current
-	if gained_exp >= max_exp_cap - safe_current:
-		return max_exp_cap
+	if gained_exp >= effective_cap - safe_current:
+		return effective_cap
 	return safe_current + gained_exp
 
 

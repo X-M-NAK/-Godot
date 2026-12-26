@@ -592,7 +592,8 @@ func _eligible_exp_members() -> Array[FieldUnit]:
 	for member in members():
 		if member == null or not is_instance_valid(member) or not member.alive:
 			continue
-		if not ExpSystem.can_gain_char_exp(member.level, member.exp_points, member.get_meta("owned_jobs", {})): 
+		var owned_jobs: Dictionary = member.get_meta("owned_jobs", {})
+		if not ExpSystem.can_gain_char_exp(member.level, member.exp_points, owned_jobs):
 			continue
 		eligible.append(member)
 	return eligible
@@ -648,12 +649,13 @@ func _contribution_exp_shares(
 
 
 func _grant_member_exp(member: FieldUnit, amount: int, _leveled: PackedStringArray) -> int:
-	if amount <= 0 or not ExpSystem.can_gain_char_exp(member.level, member.exp_points):
+	var owned_jobs: Dictionary = member.get_meta("owned_jobs", {})
+	var current_cap: int = ExpSystem.get_max_exp_cap(member.level, owned_jobs)
+	if amount <= 0 or not ExpSystem.can_gain_char_exp(member.level, member.exp_points, owned_jobs):
 		return 0
 
-	var max_exp_cap: int = ExpSystem.get_max_exp_cap()
-	var previous_exp: int = clampi(member.exp_points, 0, max_exp_cap)
-	member.exp_points = ExpSystem.gain_exp(member.exp_points, amount)
+	var previous_exp: int = clampi(member.exp_points, 0, current_cap)
+	member.exp_points = ExpSystem.gain_exp(member.exp_points, amount, current_cap)
 	var gained_exp: int = member.exp_points - previous_exp
 	if gained_exp <= 0:
 		return 0

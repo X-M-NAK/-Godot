@@ -56,11 +56,11 @@ func _ready() -> void:
 	party.terrain = terrain
 	player.position = FieldData.cell_to_world(FieldData.START_CELL)
 	party.build_party(player, FieldData.PARTY)
-	_spawn_temporary_training_monster()
 	party.set_quest(FieldData.QUEST)
 
 	# 3) 지역별 스폰표로 몬스터 배치
 	_protect_cells()
+	_spawn_temporary_training_monster()
 	var spawns: Array = terrain.build_spawns(rng)
 	for entry in spawns:
 		_spawn_cells.append(entry["cell"])
