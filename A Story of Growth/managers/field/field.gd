@@ -1,8 +1,8 @@
 class_name GrasslandField
 extends Node2D
 
-const NPC_SERVICES_SCRIPT = preload("res://A Story of Growth/managers/field/field_npc_services.gd")
-const NPC_MANAGER_SCRIPT = preload("res://A Story of Growth/managers/field/field_npc_manager.gd")
+const RECRUITMENT_SERVICE_SCRIPT = preload("res://A Story of Growth/NPC/FirstNPC/팀모집관.gd")
+const NPC_MANAGER_SCRIPT = preload("res://A Story of Growth/NPC/FirstNPC/field_npc_manager.gd")
 const SKILL_CONTROLLER_SCRIPT = preload("res://A Story of Growth/managers/field/field_skill_controller.gd")
 const ATTACK_SCRIPT = preload("res://A Story of Growth/units/field/field_attack.gd")
 
@@ -56,6 +56,7 @@ func _ready() -> void:
 	party.terrain = terrain
 	player.position = FieldData.cell_to_world(FieldData.START_CELL)
 	party.build_party(player, FieldData.PARTY)
+	_spawn_temporary_training_monster()
 	party.set_quest(FieldData.QUEST)
 
 	# 3) 지역별 스폰표로 몬스터 배치
@@ -70,12 +71,10 @@ func _ready() -> void:
 	var occupied := FieldDecor.new().build(decor_root, terrain, _reserved, rng)
 	npc_manager = NPC_MANAGER_SCRIPT.new()
 	npc_manager.setup({
-		"npcs": FieldData.NPCS,
-		"npc_spread": FieldData.NPC_SPREAD,
+		"npcs": TestNpcList.NPCS,
+		"disable_residents": true,
 		"map_w": FieldData.MAP_W,
 		"map_h": FieldData.MAP_H,
-		"resident_roles": FieldData.RESIDENT_ROLES,
-		"npc_lines": FieldData.NPC_LINES,
 		"bridge_tile": FieldData.Terrain.BRIDGE,
 	}, terrain, rng, textures, entities, npcs, _reserved, _spawn_cells, party, camera)
 	npc_manager.build_npcs()
@@ -99,7 +98,7 @@ func _ready() -> void:
 	hud.set_main_character_callback(Callable(control, "set_main_character_index"))
 	control.clicked_ground.connect(_on_ground_clicked)
 	control.monster_clicked.connect(_enter_battle)
-	npc_services = NPC_SERVICES_SCRIPT.new()
+	npc_services = RECRUITMENT_SERVICE_SCRIPT.new()
 	npc_services.name = "NPCServices"
 	add_child(npc_services)
 	npc_services.setup(party, dialog, hud, control)
@@ -122,13 +121,23 @@ func _ready() -> void:
 	], "일반")
 
 
+func _spawn_temporary_training_monster() -> void:
+	var cell: Vector2i = FieldData.TEMP_TRAINING_MONSTER_CELL
+	if terrain == null or not terrain.is_walkable(cell):
+		cell = terrain.nearest_free(cell, _reserved) if terrain != null else cell
+	var spawn_info: Dictionary = {"cell": cell, "type": "__temporary_training__"}
+	var monster_types: Dictionary = FieldData.MONSTER_TYPES.duplicate(true)
+	monster_types["__temporary_training__"] = FieldData.TEMP_TRAINING_MONSTER.duplicate(true)
+	party.spawn_monsters([spawn_info], monster_types)
+	_reserved[cell] = true
+
 # ---------- 초기 배치 보호 ----------
 
 
 func _protect_cells() -> void:
 	_reserved[FieldData.START_CELL] = true
 	_reserved[FieldData.VILLAGE_CELL] = true
-	for entry in FieldData.NPCS:
+	for entry in TestNpcList.NPCS:
 		_reserved[entry["cell"]] = true
 	for entry in FieldData.FIXED_DECO:
 		_reserved[entry["cell"]] = true

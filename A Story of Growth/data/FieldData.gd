@@ -1,6 +1,8 @@
 class_name FieldData
 extends RefCounted
 
+const FIRST_NPC_LIST = preload("res://A Story of Growth/NPC/FirstNPC/TestNpcList.gd")
+
 # ============================================================
 #  동방 대륙 - 마을과 사냥터가 분리되지 않은 하나의 거대한 필드
 #  (천하제일상 거상 스타일: 별도 전투 화면 없이 이 필드 안에서
@@ -18,8 +20,23 @@ const FIELD_NAME := "동방 대륙"
 const FIELD_SUBTITLE := "항구 마을 · 초원 · 들개 언덕 · 고블린 대삼림"
 const START_CELL := Vector2i(12, 38) # 항구 마을 광장 (용병단 시작)
 const VILLAGE_CELL := Vector2i(12, 42) # 마을 중심 (전멸 시 후퇴 지점)
+const PARTY := [{"character_name": "운영자", "job": "무직", "tex_key": "hero", "level": 1, "exp": 0, "hp": 120, "max_hp": 120, "stats": {"str": 10, "dex": 6, "con": 8, "int": 4, "wis": 5}, "atk": 18, "weapon": {"id": "ohs_03", "name": "철검", "category": "one-handed sword", "atk": 18, "range": 1, "special": []}, "skills": []}]
 const START_GOLD := 800
-const MAX_PARTY := 8 # 주인공 + 동행 용병 7명까지
+const MAX_PARTY := 5 # 주인공 + 동행 용병 7명까지
+const TEMP_TRAINING_MONSTER_CELL := Vector2i(15, 38)
+const TEMP_TRAINING_MONSTER := {
+	"name": "임시 허수아비",
+	"tex_key": "dog",
+	"level": 1,
+	"hp": 1,
+	"atk": 1,
+	"exp": 10000,
+	"gold": 0,
+	"respawn": 5.0,
+	"weapon_name": "가벼운 타격",
+	"weapon_category": "claw",
+	"range": 1,
+}
 
 # 촌장 의뢰
 const QUEST := {
@@ -365,178 +382,6 @@ const FIXED_DECO := [
 	{"deco": "boulder", "cell": Vector2i(57, 33)},
 	{"deco": "boulder", "cell": Vector2i(75, 10)},
 	{"deco": "boulder", "cell": Vector2i(31, 46)},
-]
-
-# --- 마을·야영지 기능 NPC (고정 배치) ---
-const NPCS := [
-	{"type": "elder", "name": "데인", "role": "촌장", "cell": Vector2i(12, 35)},
-	{"type": "blacksmith", "name": "한스", "role": "대장장이", "cell": Vector2i(8, 35)},
-	{"type": "shop", "name": "헤르메스", "role": "잡화상", "cell": Vector2i(16, 35)},
-	{"type": "storage", "name": "도일", "role": "장비 보관", "cell": Vector2i(20, 38)},
-	{"type": "trainer", "name": "렐", "role": "훈련교관", "cell": Vector2i(4, 39)},
-	{"type": "guild", "name": "케인", "role": "용병길드", "cell": Vector2i(19, 39)},
-	{"type": "inn", "name": "미르", "role": "여관 주인", "cell": Vector2i(12, 43)},
-	{"type": "guard", "name": "라스", "role": "경비병", "cell": Vector2i(25, 32)},
-	{"type": "guard", "name": "토마", "role": "경비병", "cell": Vector2i(32, 32)},
-	{"type": "hunter", "name": "벤", "role": "사냥꾼", "cell": Vector2i(42, 17)},
-	{"type": "supply", "name": "보라", "role": "야영지 상인", "cell": Vector2i(40, 44)},
-	{"type": "supply", "name": "네아", "role": "야영지 상인", "cell": Vector2i(65, 23)},
-]
-
-# --- 주민 NPC 흩뿌리기 (밀집 + 고른 분포) ---
-const NPC_SPREAD := {
-	"step": 6, # 6타일 간격으로 넓게 분산
-	"chance": 0.12, # 배경 주민은 적게 배치
-	"village_chance": 0.28, # 마을 중심부에만 주민을 둔다
-	"forest_penalty": 0.35, # 숲 속은 드물게
-	"margin": 2,
-	"monster_avoid": 2.5, # 몬스터 스폰에서 이 타일 수 이내면 피한다
-	"max": 36, # 주민 NPC 최대 수
-}
-
-const RESIDENT_ROLES := [
-	"주민",
-	"상인",
-	"농부",
-	"어부",
-	"여행자",
-	"나무꾼",
-	"약초꾼",
-	"아이",
-	"사냥꾼 지망생",
-	"떠돌이 무용담꾼",
-	"뱃사공",
-	"광부",
-	"순례자",
-	"대장장이 견습생",
-]
-
-const NPC_LINES := [
-	"이 대륙은 마을과 사냥터가 이어져 있어 한 바퀴 돌면 며칠이 걸린다네.",
-	"강 건너 초원에는 도둑고양이가 많아. 초보 용병에게 딱이지.",
-	"들개 언덕에는 우두머리 들개가 버티고 있으니 조심하게.",
-	"삼림 깊은 곳에는 고블린 전사가 있네. 혼자 가면 큰일 나지.",
-	"무기마다 사거리가 다르다네. 창은 검보다 한 칸 더 멀리 닿지.",
-	"활은 멀리서 쏠 수 있어서 붙지 않고도 사냥할 수 있다네.",
-	"대장장이 한스에게 가면 더 좋은 무기를 살 수 있지.",
-	"용병을 더 영입하면 여럿을 한꺼번에 몰고 다닐 수 있지.",
-	"여관에서 쉬면 상처가 다 낫는다네. 값도 싸지.",
-	"촌장 데인이 의뢰를 내걸었어. 들개를 잡아 오라던데.",
-	"물약은 항상 두세 개 챙겨 다니게. 쓰러지면 큰일이지.",
-	"우클릭으로 이동하고, 좌클릭으로 용병을 골라 보게. 드래그하면 여럿이 한 번에 잡히지.",
-	"해안 야영지까지 가면 멀리서도 물약을 살 수 있다네.",
-	"삼림 사냥로를 따라가면 동부 초소가 나오지.",
-	"이 근처 우물은 물이 차가워서 여름에 최고라네.",
-	"북쪽 목초지는 넓어서 사냥하기 좋다네.",
-]
-
-# --- 물약 (잡화상/야영지 상인) ---
-const POTIONS := [
-	{"id": "small", "name": "회복 물약", "price": 60, "desc": "용병단 전원 HP 50% 회복"},
-	{"id": "big", "name": "대형 회복 물약", "price": 180, "desc": "용병단 전원 HP 100% 회복"},
-]
-
-# --- 무기 상점 (대장장이): 무기 분류별로 프로젝트 Item/weapon 데이터를 그대로 사용 ---
-const WEAPON_SHOP_CATEGORIES := ["one-handed sword", "spear", "bow", "two-handed sword", "mace"]
-
-# --- 용병단 초기 데이터 (거상식: 다수를 골라 몰고 다니는 부대) ---
-const PARTY := [
-	{
-		"name": "검사",
-		"character_name": "검사",
-		"job": "검사",
-		"tex_key": "hero",
-		"level": 1,
-		"exp": 0,
-		"hp": 120,
-		"max_hp": 120,
-		"atk": 18,
-		"weapon": {
-			"id": "ohs_03",
-			"name": "철검",
-			"category": "one-handed sword",
-			"atk": 18,
-			"range": 1,
-			"special": [],
-		},
-		"skills": [],
-	},
-	{
-		"name": "창술사",
-		"job": "창병",
-		"tex_key": "lancer",
-		"level": 1,
-		"exp": 0,
-		"hp": 105,
-		"max_hp": 105,
-		"atk": 16,
-		"weapon": {
-			"id": "spr_03",
-			"name": "철창",
-			"category": "spear",
-			"atk": 21,
-			"range": 2,
-			"special": ["pierce"],
-		},
-		"skills": [],
-	},
-	{
-		"name": "궁수",
-		"job": "궁수",
-		"tex_key": "archer",
-		"level": 1,
-		"exp": 0,
-		"hp": 85,
-		"max_hp": 85,
-		"atk": 14,
-		"weapon": {
-			"id": "bow_03",
-			"name": "철제 단궁",
-			"category": "bow",
-			"atk": 17,
-			"range": 5,
-			"special": ["indirect_arc"],
-		},
-		"skills": [],
-	},
-	{
-		"name": "방패병",
-		"job": "검사",
-		"tex_key": "hero",
-		"level": 1,
-		"exp": 0,
-		"hp": 150,
-		"max_hp": 150,
-		"atk": 14,
-		"weapon": {
-			"id": "ohs_03",
-			"name": "철검",
-			"category": "one-handed sword",
-			"atk": 18,
-			"range": 1,
-			"special": [],
-		},
-		"skills": [],
-	},
-	{
-		"name": "창병",
-		"job": "창병",
-		"tex_key": "lancer",
-		"level": 1,
-		"exp": 0,
-		"hp": 110,
-		"max_hp": 110,
-		"atk": 15,
-		"weapon": {
-			"id": "spr_02",
-			"name": "녹슨 창",
-			"category": "spear",
-			"atk": 13,
-			"range": 2,
-			"special": [],
-		},
-		"skills": [],
-	},
 ]
 
 

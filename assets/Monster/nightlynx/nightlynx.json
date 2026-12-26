@@ -1,0 +1,59 @@
+{
+  "name": "Nightlynx",
+  "type": "shade",
+  "cell": 80,
+  "grows_into": null,
+  "suggested_evolve_level": null,
+  "sheets": {
+    "idle": {
+      "file": "nightlynx_idle.png",
+      "columns": [
+        "front",
+        "back",
+        "left",
+        "right"
+      ],
+      "rows": 1
+    },
+    "breathe": {
+      "file": "nightlynx_breathe.png",
+      "rows": [
+        "front",
+        "back"
+      ],
+      "frames": {
+        "front": 4,
+        "back": 4
+      },
+      "fps": 8
+    },
+    "walk": {
+      "file": "nightlynx_walk.png",
+      "rows": [
+        "front",
+        "back",
+        "left",
+        "right"
+      ],
+      "frames": {
+        "front": 6,
+        "back": 6,
+        "left": 6,
+        "right": 6
+      },
+      "fps": 8
+    },
+    "attack": {
+      "file": "nightlynx_attack.png",
+      "rows": [
+        "front",
+        "back"
+      ],
+      "frames": {
+        "front": 8,
+        "back": 8
+      },
+      "fps": 12
+    }
+  }
+}

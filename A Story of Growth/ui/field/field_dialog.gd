@@ -11,6 +11,15 @@ extends CanvasLayer
 signal closed
 
 const VIEW := Vector2(1280.0, 720.0)
+const PANEL_SIZE_RATIO := Vector2(0.5, 0.5)
+
+func _layout_panel() -> void:
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		viewport_size = VIEW
+	var panel_size: Vector2 = viewport_size * PANEL_SIZE_RATIO
+	_panel.position = (viewport_size - panel_size) * 0.5
+	_panel.size = panel_size
 
 var is_open := false
 
@@ -27,6 +36,7 @@ func _ready() -> void:
 
 
 func _build() -> void:
+	get_viewport().size_changed.connect(_layout_panel)
 	var dim := ColorRect.new()
 	dim.name = "Dim"
 	dim.color = Color(0.02, 0.03, 0.04, 0.45)
@@ -36,8 +46,13 @@ func _build() -> void:
 	add_child(dim)
 
 	_panel = PanelContainer.new()
-	_panel.position = Vector2(300.0, 130.0)
-	_panel.size = Vector2(680.0, 460.0)
+	_panel.anchor_left = 0.0
+	_panel.anchor_right = 0.0
+	_panel.anchor_top = 0.0
+	_panel.anchor_bottom = 0.0
+	_layout_panel()
+	_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_panel.visible = false
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#17241f")
@@ -90,6 +105,7 @@ func _build() -> void:
 
 func open_menu(title: String, text: String, options: Array) -> void:
 	is_open = true
+	_layout_panel()
 	_title.text = title
 	_body.text = text
 	for child in _list.get_children():
@@ -102,7 +118,12 @@ func open_menu(title: String, text: String, options: Array) -> void:
 		_list.add_child(none)
 
 	for option in options:
-		_list.add_child(_make_option_button(option))
+		var option_data: Dictionary = option
+		var custom_node: Variant = option_data.get("custom_node")
+		if custom_node is Control:
+			_list.add_child(custom_node)
+		else:
+			_list.add_child(_make_option_button(option_data))
 
 	_panel.visible = true
 	var dim := get_node_or_null("Dim") as ColorRect

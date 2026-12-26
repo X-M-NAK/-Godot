@@ -1,0 +1,326 @@
+{
+  "puffkin": {
+    "name": "Puffkin",
+    "type": "air",
+    "cell": 48,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  },
+  "thistlewing": {
+    "name": "Thistlewing",
+    "type": "air",
+    "cell": 64,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  },
+  "zephyrion": {
+    "name": "Zephyrion",
+    "type": "air",
+    "cell": 80,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  },
+  "orbseed": {
+    "name": "Orbseed",
+    "type": "leaf",
+    "cell": 48,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  },
+  "skybloom": {
+    "name": "Skybloom",
+    "type": "leaf",
+    "cell": 64,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  },
+  "arborealm": {
+    "name": "Arborealm",
+    "type": "leaf",
+    "cell": 80,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  },
+  "duskit": {
+    "name": "Duskit",
+    "type": "shade",
+    "cell": 48,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  },
+  "gloomcat": {
+    "name": "Gloomcat",
+    "type": "shade",
+    "cell": 64,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  },
+  "nightlynx": {
+    "name": "Nightlynx",
+    "type": "shade",
+    "cell": 80,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  },
+  "snowpip": {
+    "name": "Snowpip",
+    "type": "frost",
+    "cell": 48,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  },
+  "rimehare": {
+    "name": "Rimehare",
+    "type": "frost",
+    "cell": 64,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  },
+  "glacierhorn": {
+    "name": "Glacierhorn",
+    "type": "frost",
+    "cell": 80,
+    "animations": {
+      "idle": {
+        "front": 1,
+        "right": 1,
+        "back": 1,
+        "left": 1
+      },
+      "breathe": {
+        "front": 4,
+        "back": 4
+      },
+      "walk": {
+        "front": 6,
+        "back": 6,
+        "right": 6,
+        "left": 6
+      },
+      "attack": {
+        "front": 8,
+        "back": 8
+      }
+    }
+  }
+}

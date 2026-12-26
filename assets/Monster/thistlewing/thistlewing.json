@@ -1,0 +1,59 @@
+{
+  "name": "Thistlewing",
+  "type": "air",
+  "cell": 64,
+  "grows_into": "Zephyrion",
+  "suggested_evolve_level": 79,
+  "sheets": {
+    "idle": {
+      "file": "thistlewing_idle.png",
+      "columns": [
+        "front",
+        "back",
+        "left",
+        "right"
+      ],
+      "rows": 1
+    },
+    "breathe": {
+      "file": "thistlewing_breathe.png",
+      "rows": [
+        "front",
+        "back"
+      ],
+      "frames": {
+        "front": 4,
+        "back": 4
+      },
+      "fps": 8
+    },
+    "walk": {
+      "file": "thistlewing_walk.png",
+      "rows": [
+        "front",
+        "back",
+        "left",
+        "right"
+      ],
+      "frames": {
+        "front": 6,
+        "back": 6,
+        "left": 6,
+        "right": 6
+      },
+      "fps": 8
+    },
+    "attack": {
+      "file": "thistlewing_attack.png",
+      "rows": [
+        "front",
+        "back"
+      ],
+      "frames": {
+        "front": 8,
+        "back": 8
+      },
+      "fps": 12
+    }
+  }
+}

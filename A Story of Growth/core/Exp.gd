@@ -25,21 +25,17 @@ static func get_required_job_exp(job_level: int) -> int:
 	return job_level * job_level * JOB_EXP_MULTIPLIER
 
 
-static func get_max_exp_cap() -> int:
-	if _max_exp_cap_cache >= 0:
-		return _max_exp_cap_cache
-
-	var total_required_exp := 0
-	for level in range(1, MAX_CHAR_LEVEL):
-		total_required_exp += get_required_char_exp(level)
-	for level in range(1, MAX_JOB_LEVEL):
-		total_required_exp += get_required_job_exp(level)
-	_max_exp_cap_cache = total_required_exp * MAX_EXP_CAP_MULTIPLIER
-	return _max_exp_cap_cache
+static func get_max_exp_cap(char_level: int = 1, owned_jobs: Dictionary = {}) -> int:
+	var character_threshold: int = get_required_char_exp(char_level) * MAX_EXP_CAP_MULTIPLIER
+	var job_threshold_total: int = 0
+	for job_level_variant in owned_jobs.values():
+		var job_level: int = int(job_level_variant)
+		job_threshold_total += get_required_job_exp(job_level) * MAX_EXP_CAP_MULTIPLIER
+	return character_threshold + job_threshold_total
 
 
-static func gain_exp(current_exp: int, gained_exp: int) -> int:
-	var max_exp_cap := get_max_exp_cap()
+static func gain_exp(current_exp: int, gained_exp: int, max_exp_cap: int = -1) -> int:
+	var effective_cap: int = get_max_exp_cap() if max_exp_cap < 0 else maxi(max_exp_cap, 0)
 	var safe_current: int = clampi(current_exp, 0, max_exp_cap)
 	if gained_exp <= 0:
 		return safe_current
@@ -48,10 +44,10 @@ static func gain_exp(current_exp: int, gained_exp: int) -> int:
 	return safe_current + gained_exp
 
 
-static func can_gain_char_exp(char_level: int, current_exp: int) -> bool:
+static func can_gain_char_exp(char_level: int, current_exp: int, owned_jobs: Dictionary = {}) -> bool:
 	if char_level < 1 or char_level >= MAX_CHAR_LEVEL:
 		return false
-	return current_exp < get_max_exp_cap()
+	return current_exp < get_max_exp_cap(char_level, owned_jobs)
 
 
 static func has_enough_exp(current_exp: int, cost: int) -> bool:

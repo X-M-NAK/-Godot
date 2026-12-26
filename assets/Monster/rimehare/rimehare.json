@@ -1,0 +1,59 @@
+{
+  "name": "Rimehare",
+  "type": "frost",
+  "cell": 64,
+  "grows_into": "Glacierhorn",
+  "suggested_evolve_level": 55,
+  "sheets": {
+    "idle": {
+      "file": "rimehare_idle.png",
+      "columns": [
+        "front",
+        "back",
+        "left",
+        "right"
+      ],
+      "rows": 1
+    },
+    "breathe": {
+      "file": "rimehare_breathe.png",
+      "rows": [
+        "front",
+        "back"
+      ],
+      "frames": {
+        "front": 4,
+        "back": 4
+      },
+      "fps": 8
+    },
+    "walk": {
+      "file": "rimehare_walk.png",
+      "rows": [
+        "front",
+        "back",
+        "left",
+        "right"
+      ],
+      "frames": {
+        "front": 6,
+        "back": 6,
+        "left": 6,
+        "right": 6
+      },
+      "fps": 8
+    },
+    "attack": {
+      "file": "rimehare_attack.png",
+      "rows": [
+        "front",
+        "back"
+      ],
+      "frames": {
+        "front": 8,
+        "back": 8
+      },
+      "fps": 12
+    }
+  }
+}

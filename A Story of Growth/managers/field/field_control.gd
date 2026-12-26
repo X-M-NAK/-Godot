@@ -560,7 +560,9 @@ func _issue_movement_for(units: Array[FieldUnit], point: Vector2, attack_move: b
 		if _camera_locked
 		else _default_formation_targets(moving_units, point, direction, side)
 	)
-	var ordered_units: Array[FieldUnit] = moving_units.duplicate()
+	var ordered_units: Array[FieldUnit] = []
+	for moving_unit in moving_units:
+		ordered_units.append(moving_unit)
 	if _camera_locked and ordered_units.has(main_character):
 		ordered_units.erase(main_character)
 		ordered_units.push_front(main_character)
